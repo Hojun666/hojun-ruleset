@@ -1,0 +1,168 @@
+[general]
+
+# > 用于节点延迟测试
+server_check_url= http://www.gstatic.com/generate_204
+# > 服务器测试超时时间 (毫秒)
+server_check_timeout = 3000
+# > 用于设置图标显示
+profile_img_url=https://github.githubassets.com/images/modules/site/integrators/google.png
+# > 用于Check节点IP地址(以下geo_location_checker任选一个即可)
+geo_location_checker=disabled
+;geo_location_checker=http://ip-api.com/json/?lang=zh-CN, https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/IP_API.js
+# > 功能强大的解析器，用于引用资源的转换
+resource_parser_url=https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/resource-parser.js
+# > 下列路径将不经过QuanX的处理
+excluded_routes=239.255.255.250/32, 24.105.30.129/32, 185.60.112.157/32, 185.60.112.158/32, 182.162.132.1/32
+#udp_whitelist=1-442, 444-65535
+# > 第一个filter为4g模式开启规则分流，第二个filter为其他wifi下开启规则分流，第三个wifi1修改成你路由器翻墙的wifi名开启直连模式，第四个wifi2为你公司或者其他有路由器翻墙的WiFi名走直连）
+# > 默认关闭根据wifi切换模式，如需开启，删除下方的"#"即可
+#running_mode_trigger=filter, filter, wifi1:all_direct, wifi2: all_direct
+# > dns_exclusion_list
+dns_exclusion_list=*.10099.com.cn, *.cmpassport.com, *.jegotrip.com.cn, *.icitymobile.mobi, id6.me, *.pingan.com.cn
+# > udp_drop_list 可直接屏蔽 STUN、QUIC 等协议的数据包
+udp_drop_list = 443, STUN, QUIC
+
+
+[task_local]
+
+# > 请手动添加下面的订阅（流媒体Task订阅集合）
+; https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/UI-Action.json
+# > 流媒体解锁查询
+event-interaction https://raw.githubusercontent.com/KOP-XIAO/QuantumultX/master/Scripts/streaming-ui-check.js, tag=流媒体解锁查询, img-url=arrowtriangle.right.square.system, enabled=true
+
+
+
+[rewrite_local]
+
+
+
+[rewrite_remote]
+
+# ======= 会员解锁 ======= #
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/BilibiliAdsLite.conf, tag=哔哩广告净化Lite@ddgksf2013, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/bilibili.png, update-interval=86400, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/app2smile/rules/master/module/spotify.conf, tag=Spotify音乐VIP[音质≤高]@app2smile, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Spotify.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/dev/raw/master/ForOwnUse.conf, tag=墨鱼专属VIP@ddgksf2013, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/VIP.png, update-interval=86400, opt-parser=false, enabled=true
+
+
+# ======= 广告净化 ======= #
+https://ddgksf2013.top/rewrite/StartUpAds.conf, tag=墨鱼去开屏2.0@ddgksf2013, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Advertising.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/CaiYunAds.conf, tag=彩云天气净化@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/caiyuntianqi.png, update-interval=86400, opt-parser=false, enabled=true
+https://gist.githubusercontent.com/ddgksf2013/d43179d848586d561dbb968dee93bae8/raw/Zhihu.Adblock.js, tag=知乎净化助手@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/zhihu.png, update-interval=86400, opt-parser=true, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/YoutubeAds.conf, tag=油管去广告@Maasea, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/YouTube.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/WeiboAds.conf, tag=微博去广告@ddgksf2013, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Weibo.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/Ximalaya.conf, tag=喜马拉雅去广告[卸载重装]@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/ximalaya.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/AmapAds.conf, tag=高德地图净化[卸载重装]@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/gaode.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/NeteaseAds.conf, tag=网易云净化@ddgksf2013, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Netease_Music.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/GoofishAds.conf, tag=闲鱼净化[卸载重装]@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/xianyu.png, update-interval=86400, opt-parser=false, enabled=true
+
+
+# ======= 网页优化 ======= #
+https://github.com/ddgksf2013/Rewrite/raw/master/Html/Q-Search.conf, tag=Safari超级搜索@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/search.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/Html/Douban.conf, tag=豆瓣网页观影快捷跳转@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/douban.png, update-interval=86400, opt-parser=false, enabled=true
+https://github.com/ddgksf2013/Rewrite/raw/master/Html/General.conf, tag=Google重定向@DivineEngine, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Google.png, update-interval=86400, opt-parser=false, enabled=true
+
+
+# ======= 功能增强 ======= #
+https://github.com/ddgksf2013/Rewrite/raw/master/AdBlock/XiaoHongShuAds.conf, tag=小红书净化+去水印@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/xiaohongshu.png, update-interval=86400, opt-parser=false, enabled=true
+https://gist.githubusercontent.com/ddgksf2013/f43026707830c7818ee3ba624e383c8d/raw/baiduCloud.adblock.js, tag=百度网盘净化@ddgksf2013, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/baiduwangpan.png, update-interval=86400, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/Function/UnblockURLinWeChat.conf, tag=微信解锁被屏蔽的URL@zZPiglet, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/WeChat.png, update-interval=86400, opt-parser=false, enabled=true
+;https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.quanx.conf, tag=BoxJS商店版@chavyleung, img-url=https://github.com/ddgksf2013/Icon/raw/master/qx/box.png, update-interval=86400, opt-parser=false, enabled=false
+
+
+[server_local]
+
+
+
+[server_remote]
+https://scdy03.scsub.com/apiv2/mdllkjzzllccbs9a?quantumultx=2&extend=1
+
+
+[dns]
+
+;prefer-doh3
+;doh-server = https://223.5.5.5/dns-query, https://223.6.6.6/dns-query
+# > QuantumultX开启IPV6方法，删去下面的「no-ipv6」，在「VPN」栏中，开启「兼容性增强」
+no-ipv6
+no-system
+server=223.5.5.5
+server=119.29.29.29
+server=114.114.114.114
+server=/*.icloud.com/119.29.29.29
+server=/*.icloud.com.cn/119.29.29.29
+server=/*.tencent.com/119.29.29.29
+server=/*.weixin.com/119.29.29.29
+
+
+
+[policy]
+
+static=苹果服务, direct, 香港节点, 台湾节点, 美国节点, 日本节点, 狮城节点, proxy, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Apple.png
+static=全球加速, 自动选择, direct, 香港节点, 台湾节点, 日本节点, 狮城节点, 美国节点, proxy, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+static=哔哩哔哩, direct, 香港节点, 台湾节点, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/bilibili.png
+static=声田音乐, 美国节点, 自动选择, direct, 台湾节点, 香港节点, 日本节点, 狮城节点, proxy, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Spotify.png
+static=国际媒体, 台湾节点, 自动选择, direct, 香港节点, 日本节点, 美国节点, 狮城节点, proxy, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Streaming.png
+static=兜底分流, 自动选择, 全球加速, direct, 香港节点, 台湾节点, 日本节点, 狮城节点, 美国节点, proxy, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png
+
+#默认设置15分钟测速一次，可自行修改check-interval=后面的数值（单位：秒），tolerance=后面的数值不建议修改
+#将下面的url-latency-benchmark的内容替换成static，并删除[check-interval=900, tolerance=0, ]即可手动选择节点
+url-latency-benchmark=自动选择, server-tag-regex=^(?!.*(?:网易|墨鱼)).*$, check-interval=900, tolerance=0, img-url=https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png
+url-latency-benchmark=香港节点, server-tag-regex=(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|美)).)*$, check-interval=900, tolerance=0, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+url-latency-benchmark=台湾节点, server-tag-regex=(?=.*(台|TW|(?i)Taiwan))^((?!(港|日|韩|新|美)).)*$, check-interval=900, tolerance=0, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+url-latency-benchmark=日本节点, server-tag-regex=(?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美)).)*$, check-interval=900, tolerance=0, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+url-latency-benchmark=狮城节点, server-tag-regex=(?=.*(新|狮|獅|SG|(?i)Singapore))^((?!(港|台|日|韩|美)).)*$, check-interval=900, tolerance=0, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+url-latency-benchmark=美国节点, server-tag-regex=(?=.*(美|US|(?i)States|American))^((?!(港|台|日|韩|新)).)*$, check-interval=900, tolerance=0, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+
+
+
+[filter_remote]
+
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/Unbreak.list, tag=规则修正, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Direct.png, force-policy=direct, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/Cats-Team/AdRules/main/qx.conf, tag=广告终结者, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Advertising.png, force-policy=reject, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/WeChat/WeChat.list, tag=微信直连, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/WeChat.png, force-policy=direct, update-interval=172800, opt-parser=false, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/GoogleVoice.list, tag=Google Voice, img-url=https://raw.githubusercontent.com/ddgksf2013/Icon/master/qx/googlevoice.png, force-policy=美国节点, update-interval=172800, opt-parser=true, enabled=true
+https://gist.githubusercontent.com/ddgksf2013/cb4121e8b5c5d865cc949cb8120320c4/raw/Ai.yaml, tag=Ai-All-In-One, img-url=https://raw.githubusercontent.com/ddgksf2013/Icon/master/qx/ai.png, force-policy=美国节点, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Spotify/Spotify.list, tag=Spotify音乐, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Spotify.png, force-policy=声田音乐, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/Streaming.list, tag=国际媒体, force-policy=国际媒体, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/GlobalMedia.png, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/ddgksf2013/Filter/master/StreamingSE.list, tag=哔哩哔哩, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/bilibili.png, force-policy=哔哩哔哩, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list, tag=苹果服务, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Apple.png, force-policy=苹果服务, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Ruleset/Proxy.list, tag=全球加速, force-policy=全球加速, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/Global.png, update-interval=172800, opt-parser=true, enabled=true
+https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/ruleset/ASN.China.list, tag=国内网站, img-url=https://github.com/Koolson/Qure/raw/master/IconSet/mini/China.png, force-policy=direct, update-interval=172800, opt-parser=true, enabled=true
+
+
+
+[filter_local]
+
+# > 一些比较容易忽视的分流
+host, ad.12306.cn, direct
+host, sdkapp.uve.weibo.com, direct
+host-keyword, github, proxy
+
+# > local
+ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 127.0.0.0/8, direct
+ip-cidr, 172.16.0.0/12, direct
+ip-cidr, 192.168.0.0/16, direct
+ip-cidr, 224.0.0.0/24, direct
+ip-cidr, 182.254.116.0/24, direct
+geoip, cn, direct
+final, 兜底分流
+
+
+
+[http_backend]
+
+# > Boxjs设置，改为使用http backend方式，访问地址改为http://127.0.0.1:9999，更新配置后请长按风车-更新，然后重启代理
+# > BoxJs相关教程参考「https://docs.boxjs.app」
+https://raw.githubusercontent.com/chavyleung/scripts/master/chavy.box.js, host=boxjs.com, tag=BoxJS, path=^/, enabled=false
+
+
+
+[mitm]
+
+skip_validating_cert = true
+force_sni_domain_name = false
+
+hostname = -testflight.apple.com, -*.fcbox.com, -*huami.com, -*amemv.com, -*snssdk.com, -www.google.com
+
+passphrase = F44A673D
+p12 = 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
